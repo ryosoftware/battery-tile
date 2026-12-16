@@ -223,8 +223,8 @@ fun NotificationSettingsScreen(
                             value = chargedInterval.toFloat(),
                             onValueChange = { chargedInterval = it.roundToInt() },
                             onValueChangeFinished = { notifPrefs.notificationChargedInterval = chargedInterval },
-                            valueRange = 0f..10f,
-                            steps = 9,
+                            valueRange = 0f..20f,
+                            steps = 19,
                             displayValue = if (chargedInterval == 0) stringResource(R.string.no_delay) else stringResource(R.string.minutes, chargedInterval),
                         )
 

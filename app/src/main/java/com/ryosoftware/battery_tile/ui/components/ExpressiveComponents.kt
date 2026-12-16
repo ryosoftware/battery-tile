@@ -29,6 +29,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -271,6 +272,7 @@ fun BatteryProgressCircle(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GradientSlider(
     value: Float,
@@ -285,20 +287,24 @@ fun GradientSlider(
         AccentColors.temperatureRed,
     ),
 ) {
-    @OptIn(ExperimentalMaterial3Api::class)
-    Slider(
+    val sliderState = rememberSliderState(
         value = value,
+        steps = steps,
+        trackRange = valueRange,
+    )
+    sliderState.value = value
+
+    Slider(
+        state = sliderState,
         onValueChange = onValueChange,
         onValueChangeFinished = onValueChangeFinished,
         modifier = modifier,
-        valueRange = valueRange,
-        steps = steps,
         colors = SliderDefaults.colors(
             thumbColor = MaterialTheme.colorScheme.primary,
             activeTrackColor = Color.Transparent,
             inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant,
         ),
-        track = { sliderState ->
+        track = {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

@@ -1,19 +1,19 @@
 [versions]
-agp = "9.5.1"
+agp = "9.5.3"
 coreSplashscreen = "1.2.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 coreKtx = "1.19.1"
 activityCompose = "1.13.0"
-composeBom = "2026.09.00"
-kotlinxSerializationJson = "1.12.0"
+composeBom = "2026.12.00"
+kotlinxSerializationJson = "1.13.0"
 kotlinxCoroutinesAndroid = "1.11.0"
-uiText = "1.12.1"
+uiText = "1.13.1"
 material="1.14.0"
 room = "2.8.5"
 ksp = "2.3.12"
-poiOoxml = "6.0.0"
-foundation = "1.12.1"
-material3 = "1.4.0"
+poiOoxml = "6.0.1"
+foundation = "1.13.1"
+material3 = "1.5.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

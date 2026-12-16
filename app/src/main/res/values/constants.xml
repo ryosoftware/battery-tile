@@ -116,7 +116,7 @@
     <!-- Battery Charged percent and repeat interval -->
 
     <integer name="battery_charged_percent_default">100</integer>
-    <integer name="battery_charged_delay_default">10</integer>
+    <integer name="battery_charged_delay_default">15</integer>
     <integer name="battery_charged_repeat_interval_default">5</integer>
 
     <!-- Battery Discharged percent and repeat interval -->
