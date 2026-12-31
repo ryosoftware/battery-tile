@@ -443,7 +443,7 @@ class NotificationService : Service() {
 
     private val binder = object : android.os.Binder(), IBatteryServiceData {
         override fun getBatteryDataSnapshot(requiresRecentReadings: Boolean): IBatteryServiceData.BatteryServiceDataSnapshot {
-            val (recentReadings, recentScreenStates) = when (requiresRecentReadings) {
+            val [recentReadings, recentScreenStates] = when (requiresRecentReadings) {
                 true -> {
                     val recentReadings = this@NotificationService.recentReadings.toMutableList()
                     val recentScreenStates = this@NotificationService.recentScreenStates.toMutableList()
@@ -687,7 +687,7 @@ class NotificationService : Service() {
     }
 
     private fun getDeepSleepPercents(): Pair<Float, Float>? {
-        val (deepSleepTimeSinceBoot, deepSleepPercentSinceBoot) = getDeepSleepTimeAndPercent()
+        val [deepSleepTimeSinceBoot, deepSleepPercentSinceBoot] = getDeepSleepTimeAndPercent()
 
         val now = System.currentTimeMillis()
         val timeSinceLastStatsReset = now - lastStatsResetTime
@@ -704,7 +704,7 @@ class NotificationService : Service() {
         val now = System.currentTimeMillis()
 
         if (batteryIntentHelper != null) {
-            val (deepSleepPercentSinceBoot, deepSleepPercentSinceLastStatsReset) = getDeepSleepPercents() ?: (null to null)
+            val [deepSleepPercentSinceBoot, deepSleepPercentSinceLastStatsReset] = getDeepSleepPercents() ?: (null to null)
             val index = recentReadings.binarySearchBy(now) { it.timestamp }
 
             recentReadings.add(
@@ -995,7 +995,7 @@ class NotificationService : Service() {
 
         serviceScope.launch {
             try {
-                val (deepSleepPercentSinceBoot, deepSleepPercentSinceLastStatsReset) = getDeepSleepPercents() ?: (null to null)
+                val [deepSleepPercentSinceBoot, deepSleepPercentSinceLastStatsReset] = getDeepSleepPercents() ?: (null to null)
 
                 repository.insertBatteryReading(BatteryReading(
                     timestamp = now,

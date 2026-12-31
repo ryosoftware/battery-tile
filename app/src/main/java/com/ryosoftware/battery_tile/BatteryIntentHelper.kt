@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.BatteryManager
 import android.os.Build
+import android.util.Log
 import com.ryosoftware.battery_tile.TemperatureUnit.Companion.fromCelsius
 import com.ryosoftware.battery_tile.TemperatureUnit.Companion.toString
 import kotlin.math.abs
@@ -61,8 +62,21 @@ open class BatteryIntentHelper(context: Context, intent: Intent, batteryManager:
 
         private var batteryCapacityDesign: Int = -1
 
-        private fun calculateBatteryCapacityDesign(context: Context): Int =
-            runCatching {
+        private fun calculateBatteryCapacityDesign(context: Context): Int {
+            val logger = Main.from(context).logger
+
+            fun fallbackCapacity(): Int {
+                val model = Build.MODEL
+
+                logger.log("Device model is \"$model\"")
+
+                return when (model) {
+                    "Pixel 10a" -> 5100
+                    else -> 0
+                }
+            }
+
+            return runCatching {
                 @SuppressLint("PrivateApi")
                 val cls = Class.forName("com.android.internal.os.PowerProfile")
                 val instance = try {
@@ -70,11 +84,16 @@ open class BatteryIntentHelper(context: Context, intent: Intent, batteryManager:
                 } catch (e: NoSuchMethodException) {
                     cls.getDeclaredConstructor().newInstance()
                 }
-                when (val result = cls.getMethod("getBatteryCapacity").invoke(instance)) {
-                    is Number -> result.toInt()
-                    else -> 0
-                }
+                val result = cls.getMethod("getBatteryCapacity").invoke(instance)
+                logger.log("Read BatteryCapacity from PowerProfile is $result")
+
+                (result as? Number)?.toInt() ?: 0
+            }.onFailure { e ->
+                logger.log("Error reading BatteryCapacity from PowerProfile: ${e.stackTraceToString()}")
             }.getOrDefault(0)
+                .takeIf { it > 0 }
+                ?: fallbackCapacity()
+        }
 
         fun getBatteryCapacityDesign(context: Context): Int {
             if (batteryCapacityDesign < 0) {

@@ -18,8 +18,8 @@ android {
     defaultConfig {
         applicationId = namespace
 
-        versionCode = 29
-        versionName = "2.27"
+        versionCode = 30
+        versionName = "2.28"
 
         minSdk = 29
         targetSdk = compileSdk

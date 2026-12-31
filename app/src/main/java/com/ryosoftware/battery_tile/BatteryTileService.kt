@@ -136,12 +136,12 @@ class BatteryTileService : TileService() {
         fun buildText(batteryTileUIBuilder: BatteryTileUIBuilder): Pair<String, String> {
             val separator = getString(R.string.tile_separator)
 
-            val (lines1, lines2) = BatteryTileUIBuilder.BatteryTileField.entries
+            val [lines1, lines2] = BatteryTileUIBuilder.BatteryTileField.entries
                 .asSequence()
                 .filter { it.textualizable && prefs.isFieldVisible(it) }
                 .sortedBy { prefs.getFieldPosition(it) }
                 .mapNotNull { field -> batteryTileUIBuilder.toString(this, field, appPrefs)?.let { text -> prefs.getFieldLine(field) to text } }
-                .partition { (line, _) -> line == 1 }
+                .partition { [line, _] -> line == 1 }
                 .let { (first, second) -> first.map { it.second } to second.map { it.second } }
 
             return lines1.joinToString(separator) to lines2.joinToString(separator)
@@ -158,7 +158,7 @@ class BatteryTileService : TileService() {
             batteryServiceDataSnapshot?.screenOnTimeSinceBoot ?: -1L,
             batteryServiceDataSnapshot?.screenOnTimeSinceLastStatsReset ?: -1L,
             batteryManager)
-        val (line1, line2) = buildText(batteryTileUIBuilder)
+        val [line1, line2] = buildText(batteryTileUIBuilder)
 
         tile.state = if (batteryTileUIBuilder.isCharging) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.icon = batteryTileUIBuilder.getIcon(this, prefs.iconField, appPrefs)
